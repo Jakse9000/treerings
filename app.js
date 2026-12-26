@@ -15,6 +15,8 @@ const TEXT = {
     year: 'Year', what: 'What happened', remove: 'Remove', inkH: 'Ink', soot: 'Soot', indigo: 'Indigo', oxide: 'Red oxide', moss: 'Moss',
     save: 'Download the print', share: 'Copy a link to this tree', takeNote: 'A PNG file for paper up to 50 × 70 cm. Free, for your own wall or as a gift.',
     support: 'If it ends up on a wall, pay what you think it is worth.', supportLink: 'Support the site',
+    blockAlt: 'A slice of a tree trunk with ink on its rings, lying next to the finished print of the same rings.',
+    blockCap: 'The block and its print: the example tree from Aarhus, built in 3D from the same rings. The wood is not real. The weather was.',
     howH: 'How the rings are made',
     how1: 'NASA keeps a daily record of temperature and rain for every spot on Earth since 1981. For each day, a small model asks what the tree was shortest of: light, warmth or water. It grows only as fast as the scarcest one allows.',
     how2: 'The dark edge of a ring is wood laid down slowly at the end of the season. A dark band in the middle of a ring is a dry spell. In the south, a ring runs from July to June.',
@@ -46,6 +48,8 @@ const TEXT = {
     year: 'År', what: 'Hvad skete der', remove: 'Fjern', inkH: 'Sværte', soot: 'Sod', indigo: 'Indigo', oxide: 'Rødokker', moss: 'Mos',
     save: 'Hent trykket', share: 'Kopiér et link til træet', takeNote: 'En PNG-fil til papir op til 50 × 70 cm. Gratis, til din egen væg eller som gave.',
     support: 'Ender det på en væg, så betal, hvad du synes, det er værd.', supportLink: 'Støt siden',
+    blockAlt: 'En skive af en træstamme med sværte på årringene, ved siden af det færdige tryk af de samme ringe.',
+    blockCap: 'Trykstokken og trykket: eksempeltræet fra Aarhus, bygget i 3D ud fra de samme årringe. Træet er ikke virkeligt. Det var vejret.',
     howH: 'Sådan bliver ringene til',
     how1: 'NASA har daglige tal for temperatur og regn for hvert sted på Jorden siden 1981. For hver dag spørger en lille model, hvad træet manglede mest: lys, varme eller vand. Det vokser kun så hurtigt, som det knappeste tillader.',
     how2: 'Den mørke kant på en ring er ved, der er dannet langsomt sidst på sæsonen. Et mørkt bånd midt i en ring er en tør periode. På den sydlige halvkugle går en ring fra juli til juni.',
@@ -194,6 +198,7 @@ function translate() {
   document.documentElement.lang = lang; document.title = t('title');
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
   for (const el of document.querySelectorAll('[data-ph]')) el.placeholder = t(el.dataset.ph);
+  for (const el of document.querySelectorAll('[data-alt]')) el.alt = t(el.dataset.alt);
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
   drawMarkRows();
 }
