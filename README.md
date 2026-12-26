@@ -13,4 +13,4 @@ Weather: NASA POWER, fetched by the visitor's browser. Places: Nominatim / OpenS
 
 Do not tune the constants in `model.js` to make a known drought show up. They are textbook values, and the page says so.
 
-`node test/places.mjs` grows a tree in nineteen places and lists the narrowest and widest rings. It downloads about 10 MB of weather the first time.
+`node test/places.mjs` grows a tree in eighteen places and lists the narrowest and widest rings. It downloads about 10 MB of weather the first time.
