@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>treerings.art: the tree that would have grown with you</title>
+<meta name="description" content="Pick a place and a day. See the rings of the tree that would have grown there since, drawn from the real daily weather. Free to print.">
+<link rel="canonical" href="https://treerings.art/">
+<meta property="og:title" content="The tree that would have grown with you">
+<meta property="og:description" content="Pick a place and a day. Real daily weather draws the rings.">
+<meta property="og:image" content="https://treerings.art/og.png">
+<meta property="og:url" content="https://treerings.art/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="word" href="./">treerings.art</a>
+  <div class="lang" role="group" aria-label="Language / Sprog">
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="da" lang="da">Dansk</button>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <h1 data-t="h1">The tree that would have grown with you</h1>
+    <p class="lede" data-t="lede"></p>
+
+    <form id="form" autocomplete="off">
+      <div class="field">
+        <label for="place" data-t="place">Where it was planted</label>
+        <input id="place" name="place" type="text" required maxlength="80" data-ph="placePh">
+        <div id="choices" class="choices" hidden></div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="date" data-t="date">On this day</label>
+          <input id="date" name="date" type="date" required min="1981-01-01">
+        </div>
+        <div class="field grow">
+          <label for="name" data-t="name">Title on the print (optional)</label>
+          <input id="name" name="name" type="text" maxlength="48" data-ph="namePh">
+        </div>
+      </div>
+      <button class="go" type="submit" data-t="go">Grow the tree</button>
+      <p id="status" class="status" role="status"></p>
+    </form>
+  </div>
+
+  <figure class="sheet">
+    <canvas id="print" width="1000" height="1400" role="img"></canvas>
+  </figure>
+
+  <div class="after">
+    <section class="read" aria-labelledby="readh">
+      <h2 id="readh" data-t="readH">Read the rings</h2>
+      <canvas id="core" tabindex="0" role="slider" aria-orientation="horizontal"></canvas>
+      <div class="ends"><span id="coreA"></span><span id="coreB"></span></div>
+      <div id="ring" class="ring"></div>
+    </section>
+
+    <details class="marks">
+      <summary data-t="marksH">Print important years in a second colour</summary>
+      <div id="marks"></div>
+      <button type="button" id="addMark" class="quiet" data-t="addMark">Add a year</button>
+    </details>
+
+    <fieldset class="inks">
+      <legend data-t="inkH">Ink</legend>
+      <label><input type="radio" name="ink" value="soot"><i style="background:#1c2320"></i><span data-t="soot">Soot</span></label>
+      <label><input type="radio" name="ink" value="indigo"><i style="background:#24346b"></i><span data-t="indigo">Indigo</span></label>
+      <label><input type="radio" name="ink" value="oxide"><i style="background:#7a2a1e"></i><span data-t="oxide">Red oxide</span></label>
+      <label><input type="radio" name="ink" value="moss"><i style="background:#3a4a1e"></i><span data-t="moss">Moss</span></label>
+    </fieldset>
+
+    <div class="take">
+      <button type="button" id="save" class="go" data-t="save">Download the print</button>
+      <button type="button" id="share" class="quiet" data-t="share">Copy a link to this tree</button>
+      <p class="small" id="takeNote" data-t="takeNote"></p>
+      <p class="support" id="support" hidden><span data-t="support"></span> <a id="supportLink" rel="noopener" data-t="supportLink"></a></p>
+    </div>
+  </div>
+</main>
+
+<section class="about">
+  <div>
+    <h2 data-t="howH"></h2>
+    <p data-t="how1"></p>
+    <p data-t="how2"></p>
+  </div>
+  <div>
+    <h2 data-t="trueH"></h2>
+    <p data-t="true1"></p>
+    <p data-t="true2"></p>
+  </div>
+  <div>
+    <h2 data-t="privH"></h2>
+    <p data-t="priv1"></p>
+    <p data-t="who"></p>
+  </div>
+</section>
+<noscript><p class="about">This page draws your tree in the browser, so it needs JavaScript.</p></noscript>
+</body>
+</html>
