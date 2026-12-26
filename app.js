@@ -3,7 +3,7 @@ import { Printer, drawSheet, SHEET, INKS, PAPER } from './render.js';
 
 // Put a payment page here (Ko-fi, Buy Me a Coffee, Stripe payment link…) and the
 // "pay what it is worth" line appears under the download button. Empty = hidden.
-const SUPPORT_URL = '';
+const SUPPORT_URL = 'https://ko-fi.com/treerings';
 
 const TEXT = {
   en: {
